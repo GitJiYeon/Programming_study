@@ -21,8 +21,15 @@ function TodoListApp() {
   //LocalStorage에 저장된 할 일 목록 불러오기
   //LocalStorage에 저장된게 있으면, todos에 대입, 없으면 []
   const initTodos = () => {
-    const savedTodos = localStorage.getItem(TODOS_STORAGE_KEY);
-    return savedTodos ? JSON.stringify(savedTodos) : [];
+    const saved = localStorage.getItem(TODOS_STORAGE_KEY);
+    if (!saved) return [];
+    try {
+      let parsed = JSON.parse(saved);
+      if (typeof parsed === "string") parsed = JSON.parse(parsed);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
   }
 
   const [todos, setTodos] = useState(initTodos); //initTodos 함수는 react 처음 한번 호출
